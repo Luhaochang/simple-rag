@@ -99,7 +99,7 @@ class OllamaLLM(BaseLLM):
             response = requests.post(
                 url=self.base_url + "/api/generate",
                 data=json.dumps(data),
-                timeout=kwargs.get("timeout", 60),
+                timeout=kwargs.get("timeout", 300),
             )
             response.raise_for_status()
             if format == "json":

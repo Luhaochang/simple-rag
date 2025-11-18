@@ -37,8 +37,8 @@ class SimpleRAGPipeline(Pipeline):
         self.llm = kwargs.get("llm")
         # assert llm must be BaseLLM class or it inherits from BaseLLM
         assert issubclass(self.llm.__class__, BaseLLM)
-        self.retrieval_top_k = kwargs.get("retrieval_top_k", 100)
-        self.rerank_top_k = kwargs.get("rerank_top_k", 3)
+        self.retrieval_top_k = kwargs.get("retrieval_top_k", 10)#100
+        self.rerank_top_k = kwargs.get("rerank_top_k", 5)
 
     def run(self, query: str) -> Answer:
         # Retrieve documents
