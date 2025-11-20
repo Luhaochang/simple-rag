@@ -3,8 +3,8 @@ from abc import ABC
 from .llm import BaseLLM
 from .prompt import ANSWER_PROMPT
 from .rerank import BaseRerank
-from .retrieval import BaseRetrieval
-
+#from .retrieval import BaseRetrieval
+from .mixretrieval_test import Retrieval as BaseRetrieval
 
 class Answer:
     def __init__(self, answer: str, contexts: list[str]):
@@ -42,7 +42,7 @@ class SimpleRAGPipeline(Pipeline):
 
     def run(self, query: str) -> Answer:
         # Retrieve documents
-        relevant_docs, relevant_meta = self.retrieval.retrieve(
+        relevant_docs= self.retrieval.retrieve(#, relevant_meta 
             query, top_k=self.retrieval_top_k
         )
         # Rerank documents
